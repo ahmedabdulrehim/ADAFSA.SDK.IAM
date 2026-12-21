@@ -110,6 +110,27 @@ public sealed class TestTokenBuilder
     /// <exception cref="InvalidOperationException">The options combine things no real token has.</exception>
     public string Build()
     {
+        var (claims, audience) = CreateClaims();
+        var now = (_issuedAt ?? DateTimeOffset.UtcNow).Add(_lifetimeShift);
+        var key = _unknownKey ? _issuer.UnpublishedKey : _issuer.SigningKey;
+        return new JsonWebTokenHandler { SetDefaultTimesOnTokenCreation = false }.CreateToken(new SecurityTokenDescriptor
+        {
+            Issuer = IssuerValue,
+            Audience = audience,
+            Claims = claims,
+            IssuedAt = now.UtcDateTime,
+            NotBefore = now.UtcDateTime,
+            Expires = now.AddHours(1).UtcDateTime,
+            SigningCredentials = new SigningCredentials(key, _algorithm),
+        });
+    }
+
+    /// <summary>The <c>iss</c> value of the token.</summary>
+    internal string IssuerValue => _issuerValue ?? _issuer.Authority.AbsoluteUri;
+
+    /// <summary>The payload claims except issuer and times, and the audience. Shared with <see cref="TestPrincipalBuilder"/>.</summary>
+    internal (Dictionary<string, object> Claims, string Audience) CreateClaims()
+    {
         var application = _type is TestCallerType.Service or TestCallerType.ExternalSystem;
         if (application && (_scopes.Count > 0 || _level is not null))
         {
@@ -169,18 +190,7 @@ public sealed class TestTokenBuilder
             claims.Remove(type);
         }
 
-        var now = (_issuedAt ?? DateTimeOffset.UtcNow).Add(_lifetimeShift);
-        var key = _unknownKey ? _issuer.UnpublishedKey : _issuer.SigningKey;
-        return new JsonWebTokenHandler { SetDefaultTimesOnTokenCreation = false }.CreateToken(new SecurityTokenDescriptor
-        {
-            Issuer = _issuerValue ?? _issuer.Authority.AbsoluteUri,
-            Audience = audience,
-            Claims = claims,
-            IssuedAt = now.UtcDateTime,
-            NotBefore = now.UtcDateTime,
-            Expires = now.AddHours(1).UtcDateTime,
-            SigningCredentials = new SigningCredentials(key, _algorithm),
-        });
+        return (claims, audience);
     }
 
     /// <summary>

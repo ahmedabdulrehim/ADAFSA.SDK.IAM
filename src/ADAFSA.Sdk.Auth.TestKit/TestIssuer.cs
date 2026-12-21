@@ -55,6 +55,9 @@ public sealed class TestIssuer : IDisposable
     /// <summary>Starts a token; the defaults give a valid workforce user access token.</summary>
     public TestTokenBuilder Token() => new(this);
 
+    /// <summary>Starts a principal for tests without HTTP, with the claims of a token from this issuer.</summary>
+    public TestPrincipalBuilder Principal() => new(this);
+
     /// <summary>
     /// Starts signing with a new key. The old key stays in the key set when
     /// <paramref name="keepOldKey"/> is <see langword="true"/>; otherwise it is removed.

@@ -18,8 +18,23 @@ namespace ADAFSA.Sdk.Auth.TestKit
         public bool Outage { get; set; }
         public static string Name { get; }
         public void Dispose() { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder Principal() { }
         public void RollKeys(bool keepOldKey = true) { }
         public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder Token() { }
+    }
+    public sealed class TestPrincipalBuilder
+    {
+        public const string AuthenticationType = "udp-test-issuer";
+        public System.Security.Claims.ClaimsPrincipal Build() { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder For(ADAFSA.Sdk.Auth.TestKit.TestCallerType type) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithAssurance(string level) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithClaim(string type, object value) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithClient(string clientId) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithOrgUnit(string orgUnit) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithRoles(params string[] roles) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithScopes(params string[] scopes) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithSubject(string subjectId) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithTenant(string tenantId) { }
     }
     public sealed class TestTokenBuilder
     {
