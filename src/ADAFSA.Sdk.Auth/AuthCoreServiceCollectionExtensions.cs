@@ -1,3 +1,4 @@
+using ADAFSA.Sdk.Auth.Caching;
 using ADAFSA.Sdk.Auth.Configuration;
 using ADAFSA.Sdk.Auth.Resilience;
 using ADAFSA.Sdk.Auth.Telemetry;
@@ -39,6 +40,7 @@ public static class AuthCoreServiceCollectionExtensions
         services.AddSingleton<IValidateOptions<AuthOptions>, AuthOptionsStartupValidation>();
         services.AddSingleton(AuthTelemetryFactory.Create);
         services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton<AuthSharedCache>();
         services.AddSingleton(sp => new AuthResiliencePipelines(sp.GetRequiredService<IOptions<AuthOptions>>().Value, sp.GetRequiredService<TimeProvider>()));
         return services;
     }

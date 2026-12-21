@@ -27,8 +27,11 @@ internal readonly partial record struct TelemetryIdentity
     public static string Hash(string tokenId) =>
         Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(tokenId)));
 
+    /// <summary>Longer than 256 characters or shaped like a compact token.</summary>
+    public static bool LooksLikeToken(string value) => value.Length > 256 || TokenShape().IsMatch(value);
+
     private static string? Safe(string? value) =>
-        value is null || (value.Length <= 256 && !TokenShape().IsMatch(value)) ? value : AuthTelemetryNames.Unknown;
+        value is null || !LooksLikeToken(value) ? value : AuthTelemetryNames.Unknown;
 
     /// <summary>A JWS or JWE compact token: three or five base64url parts joined by dots.</summary>
     [GeneratedRegex(@"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]*){2,4}$")]
