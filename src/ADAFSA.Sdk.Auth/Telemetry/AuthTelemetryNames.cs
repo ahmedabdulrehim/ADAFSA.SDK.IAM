@@ -39,23 +39,44 @@ internal enum AuthOutcome
     DependencyUnavailable,
 }
 
-/// <summary>Reason categories. Library exception texts are never recorded, only these (SPEC-AUTH-014 section 12).</summary>
+/// <summary>
+/// Reason categories. The first group is the validation categories of SPEC-AUTH-003 section 11;
+/// the rest are authorization and dependency reasons. Library exception texts are never recorded,
+/// only these (SPEC-AUTH-014 section 12).
+/// </summary>
 internal enum AuthReason
 {
     None,
-    MissingToken,
-    InvalidToken,
-    Expired,
-    UntrustedIssuer,
-    WrongAudience,
-    WrongTokenType,
-    KeysUnavailable,
+    Missing,
+    Lifetime,
+    Signature,
+    Issuer,
+    Audience,
+    Algorithm,
+    TokenType,
     Revoked,
+    Mapping,
+    Other,
+    KeysUnavailable,
     PermissionMissing,
     AssuranceTooLow,
     DelegationNotGranted,
     DependencyFailure,
-    Unknown,
+}
+
+/// <summary>Label values of <see cref="AuthReason"/>: snake case, as SPEC-AUTH-003 writes them.</summary>
+internal static class AuthReasonLabels
+{
+    public static string ToLabel(this AuthReason reason) => reason switch
+    {
+        AuthReason.TokenType => "token_type",
+        AuthReason.KeysUnavailable => "keys_unavailable",
+        AuthReason.PermissionMissing => "permission_missing",
+        AuthReason.AssuranceTooLow => "assurance_too_low",
+        AuthReason.DelegationNotGranted => "delegation_not_granted",
+        AuthReason.DependencyFailure => "dependency_failure",
+        _ => reason.ToString().ToLowerInvariant(),
+    };
 }
 
 /// <summary>Result label of a counted operation.</summary>

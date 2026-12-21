@@ -30,7 +30,7 @@ public sealed class AuthTelemetryTests : IDisposable
         var record = Assert.Single(_collector.Logs);
         Assert.Equal("AuthRefused", record.EventName);
         Assert.Equal(AuthOutcome.Forbidden, record.Fields["Outcome"]);
-        Assert.Equal(AuthReason.PermissionMissing, record.Fields["Reason"]);
+        Assert.Equal("permission_missing", record.Fields["Reason"]);
         Assert.Equal("orders.approve", record.Fields["Permission"]);
         Assert.Equal("subject-1", record.Fields["SubjectId"]);
         Assert.Equal(TelemetryIdentity.Hash("token-id-1"), record.Fields["TokenIdHash"]);
@@ -45,7 +45,7 @@ public sealed class AuthTelemetryTests : IDisposable
     {
         using var telemetry = Create();
 
-        telemetry.Refused(AuthOutcome.Unauthenticated, AuthReason.InvalidToken, null, new TelemetryIdentity(Token, Token, Token));
+        telemetry.Refused(AuthOutcome.Unauthenticated, AuthReason.Signature, null, new TelemetryIdentity(Token, Token, Token));
 
         var record = Assert.Single(_collector.Logs);
         Assert.DoesNotContain(Token, record.Message, StringComparison.Ordinal);
@@ -59,11 +59,12 @@ public sealed class AuthTelemetryTests : IDisposable
         using var telemetry = Create();
 
         telemetry.TokenValidated("WORKFORCE", AuthResult.Success, AuthReason.None, TimeSpan.FromMilliseconds(1), default);
-        telemetry.TokenValidated("https://evil.example/", AuthResult.Failure, AuthReason.UntrustedIssuer, TimeSpan.Zero, default);
+        telemetry.TokenValidated("https://evil.example/", AuthResult.Failure, AuthReason.Issuer, TimeSpan.Zero, default);
         telemetry.OutboundToken("attacker", "Impersonate", AuthResult.Failure, TimeSpan.Zero);
 
-        var issuers = _collector.Measurements.Where(m => m.Instrument == AuthTelemetryNames.Validations).Select(m => m.Tags["issuer"]);
-        Assert.Equal(["workforce", "unknown"], issuers);
+        var validations = _collector.Measurements.Where(m => m.Instrument == AuthTelemetryNames.Validations).ToList();
+        Assert.Equal(["workforce", "unknown"], validations.Select(m => m.Tags["issuer"]));
+        Assert.Equal(["none", "issuer"], validations.Select(m => m.Tags["reason"]));
         var outbound = Assert.Single(_collector.Measurements, m => m.Instrument == AuthTelemetryNames.OutboundTokens);
         Assert.Equal("unknown", outbound.Tags["client"]);
         Assert.Equal("unknown", outbound.Tags["mode"]);

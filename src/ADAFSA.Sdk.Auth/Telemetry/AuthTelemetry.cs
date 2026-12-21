@@ -76,7 +76,7 @@ internal sealed partial class AuthTelemetry : IDisposable
     public void TokenValidated(string? issuer, AuthResult result, AuthReason reason, TimeSpan duration, TelemetryIdentity identity) => Safely(() =>
     {
         var issuerLabel = Known(_issuers, issuer);
-        _validations.Add(1, new("issuer", issuerLabel), new("result", result.ToString()), new("reason", reason.ToString()));
+        _validations.Add(1, new("issuer", issuerLabel), new("result", result.ToString()), new("reason", reason.ToLabel()));
         _validationDuration.Record(duration.TotalMilliseconds, new KeyValuePair<string, object?>("issuer", issuerLabel));
         if (result != AuthResult.Success || !_successEvents)
         {
@@ -98,7 +98,7 @@ internal sealed partial class AuthTelemetry : IDisposable
         {
             // Interim rule of OQ-03: the correlation ID is the trace ID of the request.
             var traceId = TraceId();
-            LogRefused(outcome, reason, permission, identity.SubjectId, identity.ClientId, identity.TokenIdHash, traceId, traceId);
+            LogRefused(outcome, reason.ToLabel(), permission, identity.SubjectId, identity.ClientId, identity.TokenIdHash, traceId, traceId);
         }
     });
 
@@ -160,7 +160,7 @@ internal sealed partial class AuthTelemetry : IDisposable
 
     [LoggerMessage(EventId = 1001, EventName = "AuthRefused", Level = LogLevel.Warning,
         Message = "Request refused: {Outcome} ({Reason}), permission {Permission}, subject {SubjectId}, client {ClientId}, token {TokenIdHash}, correlation {CorrelationId}, trace {TraceId}")]
-    private partial void LogRefused(AuthOutcome outcome, AuthReason reason, string? permission, string? subjectId, string? clientId, string? tokenIdHash, string? correlationId, string? traceId);
+    private partial void LogRefused(AuthOutcome outcome, string reason, string? permission, string? subjectId, string? clientId, string? tokenIdHash, string? correlationId, string? traceId);
 
     [LoggerMessage(EventId = 1002, EventName = "AuthTokenValidated", Level = LogLevel.Information,
         Message = "Token validated: issuer {Issuer}, subject {SubjectId}, client {ClientId}, token {TokenIdHash}, trace {TraceId}")]

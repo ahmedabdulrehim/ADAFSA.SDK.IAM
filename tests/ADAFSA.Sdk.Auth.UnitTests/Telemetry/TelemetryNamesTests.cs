@@ -17,6 +17,15 @@ public sealed class TelemetryNamesTests
     }
 
     [Fact]
+    public void Validation_reason_labels_are_the_categories_of_SPEC_AUTH_003()
+    {
+        var labels = new[] { AuthReason.Missing, AuthReason.Lifetime, AuthReason.Signature, AuthReason.Issuer, AuthReason.Audience, AuthReason.Algorithm, AuthReason.TokenType, AuthReason.Revoked, AuthReason.Mapping, AuthReason.Other }
+            .Select(r => r.ToLabel());
+
+        Assert.Equal(["missing", "lifetime", "signature", "issuer", "audience", "algorithm", "token_type", "revoked", "mapping", "other"], labels);
+    }
+
+    [Fact]
     public void Token_identifier_is_kept_only_as_its_SHA_256_hash()
     {
         var identity = new TelemetryIdentity("subject", "client", "abc");
