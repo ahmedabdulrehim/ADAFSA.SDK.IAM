@@ -7,14 +7,8 @@ also needs two reviewers and a green pipeline run, which happen outside this wor
 
 ## Pull requests
 
-Each PR is a local branch stacked on the previous one, measured against its parent
-(added + deleted lines, Workflow Standard limit 400). Nothing is pushed.
-
-| # | Branch | Title | Tasks | Lines | Build | Tests |
-|---|---|---|---|---|---|---|
-| 1 | `build/TASK-005-solution-layout` | build: add solution, package projects and shared build files | TASK-005, TASK-006 | 273 | Pass, 0 warnings | Locked restore pass; pack shows `[x.y.z]` |
-| 2 | `feat/TASK-007-reference-service` | feat(samples): add reference service and integration tests | TASK-007, TASK-005 | 248 + progress | Pass, 0 warnings | 2/2 pass with the template's `dotnet test --logger trx --collect` |
-| 3 | `ci/TASK-008-pipeline-entrypoint` | ci: add pipeline entrypoint and package variables | TASK-008, TASK-009 (proposal) | see commit | n/a (YAML) | Validator-equivalent check PASS; mutated version base FAIL; patch applies to template copy |
+PRs are local branches `feature/NNN-<name>`, each stacked on the previous one. Sizes, build and
+test results per PR are in `PR-STACK.md` and `PRs/PR-NNN.md` (local, not committed).
 
 ## Tasks
 
@@ -27,6 +21,13 @@ Each PR is a local branch stacked on the previous one, measured against its pare
 | TASK-008 | Pipeline entrypoint and variables | SPEC-AUTH-001 §8, §11 | Completed | `build/azure-pipelines.yml`, `build/variables/package.yml`, `docs/pipeline.md` | Script mirroring `Validate-Pipelines.ps1` lines 286-334 | Compliance checklist items 1-5 not in baseline |
 | TASK-009 | Validator change for the template | SPEC-AUTH-001 §24 | Blocked | `docs/template-change/TASK-009-Validate-Pipelines.patch` | `git apply --check` on a template copy | Template owners must review and merge |
 | TASK-010 | Validation-only run | SPEC-AUTH-001 | Blocked | - | - | Needs Azure DevOps pipeline, branch policy and TASK-009 |
+| TASK-014 | Settings model | SPEC-AUTH-002 §11 | Completed (PR-004, PR-005) | `src/ADAFSA.Sdk.Auth/Configuration/*Options.cs`, `AuthConfiguration.cs` | `AuthOptionsBindingTests` | - |
+| TASK-015 | Settings validator | SPEC-AUTH-002 §14 | Completed (PR-006) | `AuthOptionsValidator.cs`, `AuthConfigurationException.cs`, `IAuthOptionsRule.cs` | `AuthOptionsValidatorTests` (1 pass + 1 fail per rule) | - |
+| TASK-016 | Settings reference | SPEC-AUTH-002 | Completed (PR-010) | `docs/configuration.md` | `ConfigurationDocumentTests` | - |
+| TASK-017 | Environment guard | SPEC-AUTH-002, DP-07, DP-22 | Completed (PR-007) | `EnvironmentGuard.cs` | 112-case matrix | Acceptance waits for OQ-19 |
+| TASK-018 | Guard with a running host | SPEC-AUTH-002 | Completed (PR-009) | `WebHostTests.cs` | Protected names stop before start; DR starts | - |
+| TASK-019 | Registration methods | SPEC-AUTH-002 §10 | Completed (PR-008, PR-009) | `AuthCoreServiceCollectionExtensions.cs`, `AuthServiceCollectionExtensions.cs`, `AuthApplicationBuilderExtensions.cs` | Repeat, missing call, order | Names wait for OQ-01 |
+| TASK-020 | Reference service and worker test | SPEC-AUTH-002 | Completed (PR-008, PR-009) | `samples/ReferenceService`, `WorkerHostTests.cs` | Worker and web host tests | - |
 
 ## Rulings and open points
 
@@ -47,6 +48,12 @@ Each PR is a local branch stacked on the previous one, measured against its pare
   ~35 packages to the lock file (PR over 400 lines). The sample exposes
   `ReferenceServiceApp.Build(args, configure)` instead of relying on `Program` discovery.
 - Projects are added to the solution with their first tests, so each PR stays small.
+- Built-in profile names `EntraWorkforce` and `EntraCustomer` (not named in the specs).
+- Environment class allows DEV, TEST and PROD only; anything else stops start-up.
+- `Development` is a protected environment name (DP-07). Hosts set `DEV` or `TEST` to use the
+  test issuer.
+- The registration throws `AuthConfigurationException` from the options validator, so the host
+  gets one exception with every error, not an `OptionsValidationException`.
 - The `.git` folder was deleted once during the session; the repository was re-initialised
   on request and PR 1 re-committed.
 - `owningTeam` is "Auth SDK team", the owner named in the specifications.
