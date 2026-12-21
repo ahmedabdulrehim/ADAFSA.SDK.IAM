@@ -1,6 +1,13 @@
 [assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v10.0", FrameworkDisplayName=".NET 10.0")]
 namespace ADAFSA.Sdk.Auth.TestKit
 {
+    public enum TestCallerType
+    {
+        WorkforceUser = 0,
+        CustomerUser = 1,
+        Service = 2,
+        ExternalSystem = 3,
+    }
     public sealed class TestIssuer : System.IDisposable
     {
         public System.Uri Authority { get; }
@@ -12,6 +19,31 @@ namespace ADAFSA.Sdk.Auth.TestKit
         public static string Name { get; }
         public void Dispose() { }
         public void RollKeys(bool keepOldKey = true) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder Token() { }
+    }
+    public sealed class TestTokenBuilder
+    {
+        public const string DefaultAudience = "api://udp-test-audience";
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder AsIdToken() { }
+        public string Build() { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder Expired() { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder For(ADAFSA.Sdk.Auth.TestKit.TestCallerType type) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder IssuedAt(System.DateTimeOffset issuedAt) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder NotYetValid() { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder SignedWith(string algorithm) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder SignedWithUnknownKey() { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithAssurance(string level) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithAudience(string audience) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithClaim(string type, object value) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithClient(string clientId) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithIdentityProvider(string provider) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithIssuer(string issuer) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithOrgUnit(string orgUnit) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithRoles(params string[] roles) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithScopes(params string[] scopes) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithSubject(string subjectId) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithTenant(string tenantId) { }
+        public ADAFSA.Sdk.Auth.TestKit.TestTokenBuilder WithoutClaim(string type) { }
     }
     public static class UdpAuthTestKit
     {

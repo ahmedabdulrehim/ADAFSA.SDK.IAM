@@ -52,6 +52,9 @@ public sealed class TestIssuer : IDisposable
     /// <summary>A key that is never published, for tokens with a wrong signature.</summary>
     internal RsaSecurityKey UnpublishedKey => _unpublished;
 
+    /// <summary>Starts a token; the defaults give a valid workforce user access token.</summary>
+    public TestTokenBuilder Token() => new(this);
+
     /// <summary>
     /// Starts signing with a new key. The old key stays in the key set when
     /// <paramref name="keepOldKey"/> is <see langword="true"/>; otherwise it is removed.
