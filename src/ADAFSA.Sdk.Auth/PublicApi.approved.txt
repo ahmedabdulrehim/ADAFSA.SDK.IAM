@@ -1,0 +1,150 @@
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("ADAFSA.Sdk.Auth.UnitTests")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v10.0", FrameworkDisplayName=".NET 10.0")]
+namespace ADAFSA.Sdk.Auth
+{
+    public static class AuthCoreServiceCollectionExtensions
+    {
+        public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddUdpAuthCore(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration configuration) { }
+    }
+}
+namespace ADAFSA.Sdk.Auth.Configuration
+{
+    public sealed class AssertedUserOptions
+    {
+        public AssertedUserOptions() { }
+        public System.Collections.Generic.IList<string> TrustedClients { get; }
+    }
+    public sealed class AssuranceOptions
+    {
+        public AssuranceOptions() { }
+        public System.Collections.Generic.IDictionary<string, string> MinimumByPermission { get; }
+    }
+    public sealed class AssuranceRuleOptions : ADAFSA.Sdk.Auth.Configuration.ClaimValueOptions
+    {
+        public AssuranceRuleOptions() { }
+        public string? Level { get; set; }
+    }
+    public sealed class AuthConfigurationException : System.Exception
+    {
+        public AuthConfigurationException(System.Collections.Generic.IReadOnlyList<string> errors) { }
+        public System.Collections.Generic.IReadOnlyList<string> Errors { get; }
+    }
+    public sealed class AuthOptions
+    {
+        public const string DefaultAlgorithm = "RS256";
+        public const string SectionName = "Auth";
+        public AuthOptions() { }
+        public System.Collections.Generic.IList<string> AllowedAlgorithms { get; }
+        public ADAFSA.Sdk.Auth.Configuration.AssertedUserOptions AssertedUser { get; }
+        public ADAFSA.Sdk.Auth.Configuration.AssuranceOptions Assurance { get; }
+        public System.Collections.Generic.IDictionary<string, ADAFSA.Sdk.Auth.Configuration.ClaimsMappingProfileOptions> ClaimsMapping { get; }
+        public int ClockSkewMinutes { get; set; }
+        public ADAFSA.Sdk.Auth.Configuration.DelegationOptions Delegation { get; }
+        public System.Collections.Generic.IDictionary<string, ADAFSA.Sdk.Auth.Configuration.IssuerOptions> Issuers { get; }
+        public ADAFSA.Sdk.Auth.Configuration.KeyOptions Keys { get; }
+        public ADAFSA.Sdk.Auth.Configuration.LoggingOptions Logging { get; }
+        public System.Collections.Generic.IDictionary<string, ADAFSA.Sdk.Auth.Configuration.OutboundClientOptions> Outbound { get; }
+        public ADAFSA.Sdk.Auth.Configuration.PerformanceOptions Performance { get; }
+        public ADAFSA.Sdk.Auth.Configuration.ResilienceOptions Resilience { get; }
+        public ADAFSA.Sdk.Auth.Configuration.RevocationOptions Revocation { get; }
+        public ADAFSA.Sdk.Auth.Configuration.TestIssuerOptions? TestIssuer { get; set; }
+    }
+    public class ClaimValueOptions
+    {
+        public ClaimValueOptions() { }
+        public string? Claim { get; set; }
+        public string? Value { get; set; }
+    }
+    public sealed class ClaimsMappingProfileOptions
+    {
+        public ClaimsMappingProfileOptions() { }
+        public ADAFSA.Sdk.Auth.Configuration.ClaimValueOptions? ApplicationMarker { get; set; }
+        public System.Collections.Generic.IList<ADAFSA.Sdk.Auth.Configuration.AssuranceRuleOptions> AssuranceRules { get; }
+        public System.Collections.Generic.IList<string> ClientId { get; }
+        public string? DisplayName { get; set; }
+        public string? IdentityProvider { get; set; }
+        public string? IdentityTenantId { get; set; }
+        public string? OrgUnitId { get; set; }
+        public string? Roles { get; set; }
+        public string? Scopes { get; set; }
+        public string? SubjectId { get; set; }
+        public string? TokenId { get; set; }
+    }
+    public static class ClaimsMappingProfiles
+    {
+        public const string EntraCustomer = "EntraCustomer";
+        public const string EntraWorkforce = "EntraWorkforce";
+    }
+    public sealed class DelegationOptions
+    {
+        public const string DefaultHeaderName = "X-UDP-Acting-For";
+        public DelegationOptions() { }
+        public int CacheSeconds { get; set; }
+        public bool Enabled { get; set; }
+        public string HeaderName { get; set; }
+        public string? ResolverAddress { get; set; }
+    }
+    public sealed class IssuerOptions
+    {
+        public IssuerOptions() { }
+        public System.Collections.Generic.IList<string> Audiences { get; }
+        public string? EnvironmentClass { get; set; }
+        public string? IdentityPool { get; set; }
+        public string? MetadataAddress { get; set; }
+        public string? Profile { get; set; }
+    }
+    public sealed class KeyOptions
+    {
+        public KeyOptions() { }
+        public int MaxCacheHours { get; set; }
+    }
+    public sealed class LoggingOptions
+    {
+        public LoggingOptions() { }
+        public bool? SuccessEvents { get; set; }
+    }
+    public sealed class OutboundClientOptions
+    {
+        public OutboundClientOptions() { }
+        public string? Audience { get; set; }
+        public bool External { get; set; }
+        public string? Mode { get; set; }
+    }
+    public sealed class PerformanceOptions
+    {
+        public PerformanceOptions() { }
+        public int P95Ms { get; set; }
+    }
+    public sealed class ResilienceOptions
+    {
+        public const string CustomPolicy = "Custom";
+        public ResilienceOptions() { }
+        public ADAFSA.Sdk.Auth.Configuration.ResiliencePipelineOptions Metadata { get; }
+        public string Policy { get; set; }
+        public ADAFSA.Sdk.Auth.Configuration.ResiliencePipelineOptions Resolver { get; }
+        public ADAFSA.Sdk.Auth.Configuration.ResiliencePipelineOptions TokenEndpoint { get; }
+    }
+    public sealed class ResiliencePipelineOptions
+    {
+        public ResiliencePipelineOptions() { }
+        public int? BreakSeconds { get; set; }
+        public double? BreakerFailureRatio { get; set; }
+        public int? MaxParallelCalls { get; set; }
+        public int? Retries { get; set; }
+        public int? TimeoutSeconds { get; set; }
+    }
+    public sealed class RevocationOptions
+    {
+        public RevocationOptions() { }
+        public bool Enabled { get; set; }
+        public int MaxLagSeconds { get; set; }
+    }
+    public sealed class TestIssuerOptions
+    {
+        public const string ReservedName = "udp-test-issuer";
+        public TestIssuerOptions() { }
+        public System.Collections.Generic.IList<string> Audiences { get; }
+        public string? IdentityPool { get; set; }
+        public string? Profile { get; set; }
+    }
+}

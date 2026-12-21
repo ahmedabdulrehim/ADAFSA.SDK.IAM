@@ -1,0 +1,12 @@
+[assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v10.0", FrameworkDisplayName=".NET 10.0")]
+namespace ADAFSA.Sdk.Auth.AspNetCore
+{
+    public static class AuthApplicationBuilderExtensions
+    {
+        public static Microsoft.AspNetCore.Builder.IApplicationBuilder UseUdpAuth(this Microsoft.AspNetCore.Builder.IApplicationBuilder app) { }
+    }
+    public static class AuthServiceCollectionExtensions
+    {
+        public static Microsoft.Extensions.DependencyInjection.IServiceCollection AddUdpAuth(this Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration configuration) { }
+    }
+}
