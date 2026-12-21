@@ -19,3 +19,15 @@ public sealed class IssuerOptions
     public string? EnvironmentClass { get; set; }
 }
 
+/// <summary>The test kit issuer: the fields of an issuer without a metadata address (SPEC-AUTH-015).</summary>
+public sealed class TestIssuerOptions
+{
+    /// <summary>Accepted audiences.</summary>
+    public IList<string> Audiences { get; } = new List<string>();
+
+    /// <summary>Identity pool of the test users.</summary>
+    public string? IdentityPool { get; set; }
+
+    /// <summary>Name of the claims mapping profile.</summary>
+    public string? Profile { get; set; }
+}
