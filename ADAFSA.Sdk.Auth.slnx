@@ -9,5 +9,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/ADAFSA.Sdk.Auth.IntegrationTests/ADAFSA.Sdk.Auth.IntegrationTests.csproj" />
+    <Project Path="tests/ADAFSA.Sdk.Auth.UnitTests/ADAFSA.Sdk.Auth.UnitTests.csproj" />
   </Folder>
 </Solution>
