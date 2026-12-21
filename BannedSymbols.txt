@@ -1,0 +1,10 @@
+M:System.Threading.Tasks.Task.Wait;Blocking wait on a task (NFR-004). Use await.
+M:System.Threading.Tasks.Task.WaitAll;Blocking wait on tasks (NFR-004). Use await Task.WhenAll.
+M:System.Threading.Tasks.Task.WaitAny;Blocking wait on tasks (NFR-004). Use await Task.WhenAny.
+P:System.Threading.Tasks.Task`1.Result;Blocking wait on a task (NFR-004). Use await.
+M:System.Runtime.CompilerServices.TaskAwaiter.GetResult;Blocking wait on a task (NFR-004). Use await.
+M:System.Runtime.CompilerServices.TaskAwaiter`1.GetResult;Blocking wait on a task (NFR-004). Use await.
+M:System.Runtime.CompilerServices.ValueTaskAwaiter.GetResult;Blocking wait on a task (NFR-004). Use await.
+M:System.Runtime.CompilerServices.ValueTaskAwaiter`1.GetResult;Blocking wait on a task (NFR-004). Use await.
+M:System.Runtime.CompilerServices.ConfiguredTaskAwaitable.ConfiguredTaskAwaiter.GetResult;Blocking wait on a task (NFR-004). Use await.
+M:System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1.ConfiguredTaskAwaiter.GetResult;Blocking wait on a task (NFR-004). Use await.
