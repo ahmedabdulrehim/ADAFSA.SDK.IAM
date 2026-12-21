@@ -8,6 +8,10 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="ADAFSA.Sdk.Auth.IntegrationTests" />
+    <InternalsVisibleTo Include="ADAFSA.Sdk.Auth.UnitTests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\ADAFSA.Sdk.Auth\ADAFSA.Sdk.Auth.csproj" />
   </ItemGroup>
 </Project>

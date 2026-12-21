@@ -91,14 +91,15 @@ internal sealed partial class AuthTelemetry : IDisposable
     });
 
     /// <summary>A request was refused with 401, 403 or 503. Call exactly once per refusal.</summary>
-    public void Refused(AuthOutcome outcome, AuthReason reason, string? permission, TelemetryIdentity identity) => Safely(() =>
+    /// <param name="correlationId">The ID written to the response; defaults to the trace ID.</param>
+    public void Refused(AuthOutcome outcome, AuthReason reason, string? permission, TelemetryIdentity identity, string? correlationId = null) => Safely(() =>
     {
         _denials.Add(1, new("permission", permission ?? "none"), new("outcome", outcome.ToString()));
         if (_logger.IsEnabled(LogLevel.Warning))
         {
             // Interim rule of OQ-03: the correlation ID is the trace ID of the request.
             var traceId = TraceId();
-            LogRefused(outcome, reason.ToLabel(), permission, identity.SubjectId, identity.ClientId, identity.TokenIdHash, traceId, traceId);
+            LogRefused(outcome, reason.ToLabel(), permission, identity.SubjectId, identity.ClientId, identity.TokenIdHash, correlationId ?? traceId, traceId);
         }
     });
 
