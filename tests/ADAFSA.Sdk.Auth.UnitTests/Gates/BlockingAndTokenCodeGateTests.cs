@@ -16,6 +16,7 @@ public sealed class BlockingAndTokenCodeGateTests
             var source = File.ReadAllText(file);
             violations.AddRange(SourceScanRules.NoOwnTokenParsing(name, source));
             violations.AddRange(SourceScanRules.TelemetryOnlyThroughFacade(name, source));
+            violations.AddRange(SourceScanRules.RefusalsOnlyFromErrors(name, source));
             if (!name.StartsWith("ADAFSA.Sdk.Auth.TestKit", StringComparison.Ordinal))
             {
                 violations.AddRange(SourceScanRules.NoOwnCryptography(name, source));
@@ -61,6 +62,20 @@ public sealed class BlockingAndTokenCodeGateTests
     {
         Assert.NotEmpty(SourceScanRules.TelemetryOnlyThroughFacade(Path.Combine("ADAFSA.Sdk.Auth", "Validation", "TokenValidator.cs"), code));
         Assert.Empty(SourceScanRules.TelemetryOnlyThroughFacade(Path.Combine("ADAFSA.Sdk.Auth", "Telemetry", "AuthTelemetry.cs"), code));
+    }
+
+    [Theory]
+    [InlineData("context.Response.StatusCode = 401;")]
+    [InlineData("context.Response.StatusCode = StatusCodes.Status403Forbidden;")]
+    [InlineData("return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);")]
+    [InlineData("return Results.Unauthorized();")]
+    [InlineData("await context.ForbidAsync();")]
+    [InlineData("return new UnauthorizedObjectResult(error);")]
+    public void Refusal_outside_Errors_fails(string code)
+    {
+        Assert.NotEmpty(SourceScanRules.RefusalsOnlyFromErrors(Path.Combine("ADAFSA.Sdk.Auth.AspNetCore", "Endpoints", "Guard.cs"), code));
+        Assert.Empty(SourceScanRules.RefusalsOnlyFromErrors(Path.Combine("ADAFSA.Sdk.Auth.AspNetCore", "Errors", "AuthResponseWriter.cs"), code));
+        Assert.Empty(SourceScanRules.RefusalsOnlyFromErrors(Path.Combine("ADAFSA.Sdk.Auth.AspNetCore", "Endpoints", "Guard.cs"), "/// <summary>Answers 401.</summary>\n// " + code));
     }
 
     [Fact]

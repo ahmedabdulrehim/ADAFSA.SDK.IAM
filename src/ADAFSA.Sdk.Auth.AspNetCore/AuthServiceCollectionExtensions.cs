@@ -1,5 +1,8 @@
+using ADAFSA.Sdk.Auth.AspNetCore.Errors;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace ADAFSA.Sdk.Auth.AspNetCore;
 
@@ -27,6 +30,9 @@ public static class AuthServiceCollectionExtensions
         services.AddSingleton<AuthAspNetCoreMarker>();
         services.AddAuthentication();
         services.AddAuthorization();
+        services.AddSingleton<IErrorEnvelopeFormatter, MinimalErrorEnvelopeFormatter>();
+        services.AddSingleton<AuthResponseWriter>();
+        services.Replace(ServiceDescriptor.Singleton<IAuthorizationMiddlewareResultHandler, RefusalAuthorizationResultHandler>());
         return services;
     }
 }
