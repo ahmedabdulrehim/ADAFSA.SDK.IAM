@@ -1,0 +1,11 @@
+# EPIC-005 Traceability
+
+| Story | Specification criteria | Specifications | SRS requirements | Tasks |
+|---|---|---|---|---|
+| US-023 | AC-008-01, AC-008-02, AC-008-06, AC-007-02, AC-013-01, AC-013-02 | SPEC-AUTH-007, SPEC-AUTH-008, SPEC-AUTH-013 | SDK-AUTH-FR-040, SDK-AUTH-FR-044, SDK-AUTH-FR-021, SDK-AUTH-FR-035 | TASK-058, TASK-059, TASK-060, TASK-061 |
+| US-024 | AC-008-03, AC-008-04, AC-008-05 | SPEC-AUTH-008 | SDK-AUTH-FR-041 | TASK-062, TASK-063, TASK-064 |
+| US-025 | AC-009-01, AC-009-02, AC-009-03 | SPEC-AUTH-009 | SDK-AUTH-FR-042, SDK-AUTH-FR-043 | TASK-065, TASK-066 |
+| US-026 | AC-009-04, AC-009-05 | SPEC-AUTH-009 | SDK-AUTH-FR-045 | TASK-067, TASK-068 |
+| US-027 | AC-010-01, AC-010-02, AC-010-03, AC-010-04 | SPEC-AUTH-010 | SDK-AUTH-FR-015 | TASK-069, TASK-070, TASK-071 |
+
+Specification criteria are defined in section 18 of each specification in `02-Specifications`.

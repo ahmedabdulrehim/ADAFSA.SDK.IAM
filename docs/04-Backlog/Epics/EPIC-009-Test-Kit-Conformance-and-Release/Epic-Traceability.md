@@ -1,0 +1,14 @@
+# EPIC-009 Traceability
+
+| Story | Specification criteria | Specifications | SRS requirements | Tasks |
+|---|---|---|---|---|
+| US-034 | AC-013-03, AC-013-04 | SPEC-AUTH-013 | SDK-AUTH-FR-046, SDK-AUTH-NFR-004 | TASK-089, TASK-090 |
+| US-040 | AC-015-02 | SPEC-AUTH-015 | SDK-AUTH-FR-070 | TASK-102, TASK-103 |
+| US-041 | AC-004-09 | SPEC-AUTH-004, SPEC-AUTH-015 | SDK-AUTH-NFR-007 | TASK-104, TASK-105 |
+| US-042 | AC-003-09 | SPEC-AUTH-003 | SDK-AUTH-NFR-001 | TASK-106, TASK-107 |
+| US-043 | AC-015-03 | SPEC-AUTH-015 | SDK-AUTH-NFR-008 | TASK-108, TASK-109 |
+| US-044 | Enabling story | SPEC-AUTH-001 | SDK-AUTH-NFR-006, SDK-AUTH-SEC-005 | TASK-110, TASK-111, TASK-112, TASK-113 |
+| US-045 | AC-001-02, AC-001-07 | SPEC-AUTH-001 | SDK-AUTH-NFR-006 | TASK-114, TASK-115 |
+| US-046 | AC-011-01 | SPEC-AUTH-011 | SDK-AUTH-FR-008 | TASK-116, TASK-117 |
+
+Specification criteria are defined in section 18 of each specification in `02-Specifications`.

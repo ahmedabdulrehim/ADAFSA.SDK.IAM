@@ -1,0 +1,106 @@
+# Specifications Traceability Matrix
+
+From each acceptance criterion back to the SRS.
+
+| Criterion | Specification | Requirement | SRS page | SRS criterion |
+|---|---|---|---|---|
+| AC-001-01 | SPEC-AUTH-001 | SDK-AUTH-NFR-005 | 44 | Derived from requirement text |
+| AC-001-02 | SPEC-AUTH-001 | SDK-AUTH-NFR-006 | 44 | Derived from requirement text |
+| AC-001-03 | SPEC-AUTH-001 | SDK-AUTH-NFR-006 | 44 | Derived from requirement text |
+| AC-001-04 | SPEC-AUTH-001 | SDK-AUTH-SEC-005 | 45 | Derived from requirement text |
+| AC-001-05 | SPEC-AUTH-001 | SDK-AUTH-FR-036 | 40 | AC1 |
+| AC-001-06 | SPEC-AUTH-001 | SDK-AUTH-NFR-006 | 44 | Derived from requirement text |
+| AC-001-07 | SPEC-AUTH-001 | SDK-AUTH-NFR-006 | 44 | Derived from requirement text |
+| AC-002-01 | SPEC-AUTH-002 | SDK-AUTH-FR-006 | 34 | AC1 |
+| AC-002-02 | SPEC-AUTH-002 | SDK-AUTH-FR-007 | 34 | AC1 |
+| AC-002-03 | SPEC-AUTH-002 | SDK-AUTH-FR-007 | 34 | AC1 |
+| AC-002-04 | SPEC-AUTH-002 | SDK-AUTH-SEC-003 | 45 | Derived from requirement text |
+| AC-002-05 | SPEC-AUTH-002 | SDK-AUTH-SEC-003 | 45 | Derived from requirement text |
+| AC-002-06 | SPEC-AUTH-002 | SDK-AUTH-NFR-009 | 44 | Derived from requirement text |
+| AC-003-01 | SPEC-AUTH-003 | SDK-AUTH-FR-001 | 33 | AC1 |
+| AC-003-02 | SPEC-AUTH-003 | SDK-AUTH-FR-001 | 33 | AC1 |
+| AC-003-03 | SPEC-AUTH-003 | SDK-AUTH-FR-002 | 33 | AC1 |
+| AC-003-04 | SPEC-AUTH-003 | SDK-AUTH-FR-002 | 33 | AC1 |
+| AC-003-05 | SPEC-AUTH-003 | SDK-AUTH-FR-003 | 33 | AC1 |
+| AC-003-06 | SPEC-AUTH-003 | SDK-AUTH-FR-003 | 33 | AC1 |
+| AC-003-07 | SPEC-AUTH-003 | SDK-AUTH-FR-004 | 33 | AC1 |
+| AC-003-08 | SPEC-AUTH-003 | SDK-AUTH-FR-004 | 33 | AC1 |
+| AC-003-09 | SPEC-AUTH-003 | SDK-AUTH-NFR-001 | 44 | Derived from requirement text |
+| AC-003-10 | SPEC-AUTH-003 | SDK-AUTH-NFR-003 | 44 | Derived from requirement text |
+| AC-003-11 | SPEC-AUTH-003 | SDK-AUTH-SEC-001 | 44 | Derived from requirement text |
+| AC-003-12 | SPEC-AUTH-003 | SDK-AUTH-SEC-004 | 45 | Derived from requirement text |
+| AC-004-01 | SPEC-AUTH-004 | SDK-AUTH-FR-010 | 35 | AC1 |
+| AC-004-02 | SPEC-AUTH-004 | SDK-AUTH-FR-011 | 35 | AC1 |
+| AC-004-03 | SPEC-AUTH-004 | SDK-AUTH-FR-012 | 35 | AC1 |
+| AC-004-04 | SPEC-AUTH-004 | SDK-AUTH-FR-013 | 36 | AC1 |
+| AC-004-05 | SPEC-AUTH-004 | SDK-AUTH-FR-014 | 36 | AC1 |
+| AC-004-06 | SPEC-AUTH-004 | SDK-AUTH-FR-016 | 36 | AC1 |
+| AC-004-07 | SPEC-AUTH-004 | SDK-AUTH-FR-017 | 37 | AC1 |
+| AC-004-08 | SPEC-AUTH-004 | SDK-AUTH-FR-026 | 38 | AC1 |
+| AC-004-09 | SPEC-AUTH-004 | SDK-AUTH-NFR-007 | 44 | Derived from requirement text |
+| AC-004-10 | SPEC-AUTH-004 | SDK-AUTH-FR-010 | 35 | AC1 |
+| AC-005-01 | SPEC-AUTH-005 | SDK-AUTH-FR-050 | 42 | AC1 |
+| AC-005-02 | SPEC-AUTH-005 | SDK-AUTH-FR-050 | 42 | AC1 |
+| AC-005-03 | SPEC-AUTH-005 | SDK-AUTH-FR-051 | 43 | AC1 |
+| AC-005-04 | SPEC-AUTH-005 | SDK-AUTH-FR-051 | 43 | AC1 |
+| AC-005-05 | SPEC-AUTH-005 | SDK-AUTH-FR-052 | 43 | AC1 |
+| AC-006-01 | SPEC-AUTH-006 | SDK-AUTH-FR-005 | 34 | AC1 |
+| AC-006-02 | SPEC-AUTH-006 | SDK-AUTH-FR-005 | 34 | AC1 |
+| AC-006-03 | SPEC-AUTH-006 | SDK-AUTH-FR-005 | 34 | AC1 |
+| AC-006-04 | SPEC-AUTH-006 | SDK-AUTH-FR-005 | 34 | AC1 |
+| AC-006-05 | SPEC-AUTH-006 | SDK-AUTH-FR-023 | 38 | AC1 |
+| AC-006-06 | SPEC-AUTH-006 | SDK-AUTH-FR-024 | 38 | AC1 |
+| AC-007-01 | SPEC-AUTH-007 | SDK-AUTH-FR-020 | 37 | AC1 |
+| AC-007-02 | SPEC-AUTH-007 | SDK-AUTH-FR-021 | 37 | AC1 |
+| AC-007-03 | SPEC-AUTH-007 | SDK-AUTH-FR-021 | 37 | AC1 |
+| AC-007-04 | SPEC-AUTH-007 | SDK-AUTH-FR-022 | 37 | AC1 |
+| AC-007-05 | SPEC-AUTH-007 | SDK-AUTH-FR-025 | 38 | AC1 |
+| AC-007-06 | SPEC-AUTH-007 | SDK-AUTH-FR-027 | 38 | AC1 |
+| AC-007-07 | SPEC-AUTH-007 | SDK-AUTH-FR-028 | 39 | AC1 |
+| AC-007-08 | SPEC-AUTH-007 | SDK-AUTH-FR-028 | 39 | AC1 |
+| AC-008-01 | SPEC-AUTH-008 | SDK-AUTH-FR-040 | 41 | AC1 |
+| AC-008-02 | SPEC-AUTH-008 | SDK-AUTH-FR-040 | 41 | AC1 |
+| AC-008-03 | SPEC-AUTH-008 | SDK-AUTH-FR-041 | 41 | AC1 |
+| AC-008-04 | SPEC-AUTH-008 | SDK-AUTH-FR-041 | 41 | AC1 |
+| AC-008-05 | SPEC-AUTH-008 | SDK-AUTH-FR-041 | 41 | AC1 |
+| AC-008-06 | SPEC-AUTH-008 | SDK-AUTH-FR-044 | 42 | AC1 |
+| AC-009-01 | SPEC-AUTH-009 | SDK-AUTH-FR-042 | 41 | AC1 |
+| AC-009-02 | SPEC-AUTH-009 | SDK-AUTH-FR-042 | 41 | AC1 |
+| AC-009-03 | SPEC-AUTH-009 | SDK-AUTH-FR-043 | 41 | AC1 |
+| AC-009-04 | SPEC-AUTH-009 | SDK-AUTH-FR-045 | 42 | AC1 |
+| AC-009-05 | SPEC-AUTH-009 | SDK-AUTH-FR-045 | 42 | AC1 |
+| AC-010-01 | SPEC-AUTH-010 | SDK-AUTH-FR-015 | 36 | AC1 |
+| AC-010-02 | SPEC-AUTH-010 | SDK-AUTH-FR-015 | 36 | AC1 |
+| AC-010-03 | SPEC-AUTH-010 | SDK-AUTH-FR-015 | 36 | AC1 |
+| AC-010-04 | SPEC-AUTH-010 | SDK-AUTH-FR-015 | 36 | AC1 |
+| AC-011-01 | SPEC-AUTH-011 | SDK-AUTH-FR-008 | 34 | AC1 |
+| AC-011-02 | SPEC-AUTH-011 | SDK-AUTH-FR-008 | 34 | AC1 |
+| AC-011-03 | SPEC-AUTH-011 | SDK-AUTH-FR-008 | 34 | AC1 |
+| AC-011-04 | SPEC-AUTH-011 | SDK-AUTH-FR-008 | 34 | AC1 |
+| AC-011-05 | SPEC-AUTH-011 | SDK-AUTH-FR-008 | 34 | AC1 |
+| AC-011-06 | SPEC-AUTH-011 | SDK-AUTH-FR-008 | 34 | AC1 |
+| AC-012-01 | SPEC-AUTH-012 | SDK-AUTH-FR-030 | 39 | AC1 |
+| AC-012-02 | SPEC-AUTH-012 | SDK-AUTH-FR-031 | 39 | AC1 |
+| AC-012-03 | SPEC-AUTH-012 | SDK-AUTH-FR-032 | 40 | AC1 |
+| AC-012-04 | SPEC-AUTH-012 | SDK-AUTH-FR-032 | 40 | AC1 |
+| AC-012-05 | SPEC-AUTH-012 | SDK-AUTH-FR-033 | 40 | AC1 |
+| AC-012-06 | SPEC-AUTH-012 | SDK-AUTH-FR-034 | 40 | AC1 |
+| AC-012-07 | SPEC-AUTH-012 | SDK-AUTH-NFR-002 | 44 | Derived from requirement text |
+| AC-013-01 | SPEC-AUTH-013 | SDK-AUTH-FR-035 | 40 | AC1 |
+| AC-013-02 | SPEC-AUTH-013 | SDK-AUTH-FR-035 | 40 | AC1 |
+| AC-013-03 | SPEC-AUTH-013 | SDK-AUTH-FR-046 | 42 | AC1 |
+| AC-013-04 | SPEC-AUTH-013 | SDK-AUTH-NFR-004 | 44 | Derived from requirement text |
+| AC-013-05 | SPEC-AUTH-013 | SDK-AUTH-NFR-004 | 44 | Derived from requirement text |
+| AC-014-01 | SPEC-AUTH-014 | SDK-AUTH-FR-060 | 43 | AC1 |
+| AC-014-02 | SPEC-AUTH-014 | SDK-AUTH-FR-060 | 43 | AC1 |
+| AC-014-03 | SPEC-AUTH-014 | SDK-AUTH-FR-061 | 43 | AC1 |
+| AC-014-04 | SPEC-AUTH-014 | SDK-AUTH-FR-062 | 43 | AC1 |
+| AC-014-05 | SPEC-AUTH-014 | SDK-AUTH-SEC-002 | 45 | Derived from requirement text |
+| AC-014-06 | SPEC-AUTH-014 | SDK-AUTH-OBS-001 | 45 | Derived from requirement text |
+| AC-014-07 | SPEC-AUTH-014 | SDK-AUTH-OBS-002 | 45 | Derived from requirement text |
+| AC-014-08 | SPEC-AUTH-014 | SDK-AUTH-OBS-003 | 45 | Derived from requirement text |
+| AC-015-01 | SPEC-AUTH-015 | SDK-AUTH-FR-070 | 44 | AC1 |
+| AC-015-02 | SPEC-AUTH-015 | SDK-AUTH-FR-070 | 44 | AC1 |
+| AC-015-03 | SPEC-AUTH-015 | SDK-AUTH-NFR-008 | 44 | Derived from requirement text |
+
+The last column names the acceptance criteria that the SRS lists for the requirement (see [Requirements-Register](../01-Requirements-Analysis/Requirements-Register.md)). Criteria here may be more detailed than the SRS text.
