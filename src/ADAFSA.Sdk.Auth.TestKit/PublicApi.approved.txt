@@ -1,1 +1,21 @@
 [assembly: System.Runtime.Versioning.TargetFramework(".NETCoreApp,Version=v10.0", FrameworkDisplayName=".NET 10.0")]
+namespace ADAFSA.Sdk.Auth.TestKit
+{
+    public sealed class TestIssuer : System.IDisposable
+    {
+        public System.Uri Authority { get; }
+        public System.Net.Http.HttpMessageHandler Handler { get; }
+        public System.Uri KeysAddress { get; }
+        public System.Uri MetadataAddress { get; }
+        public int MetadataRequests { get; }
+        public bool Outage { get; set; }
+        public static string Name { get; }
+        public void Dispose() { }
+        public void RollKeys(bool keepOldKey = true) { }
+    }
+    public static class UdpAuthTestKit
+    {
+        public static readonly System.Uri DefaultAuthority;
+        public static ADAFSA.Sdk.Auth.TestKit.TestIssuer CreateIssuer(System.Uri? authority = null) { }
+    }
+}

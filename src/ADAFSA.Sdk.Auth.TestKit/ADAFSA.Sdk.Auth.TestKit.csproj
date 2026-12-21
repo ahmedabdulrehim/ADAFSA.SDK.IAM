@@ -5,6 +5,11 @@
     <PackageTags>adafsa;udp;auth;iam;testing</PackageTags>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" />
+    <!-- Lifts the transitive 10.0.2 above GHSA-jhxf-6qff-p2jg (CVE-2026-128145, fixed in 10.0.16). -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\ADAFSA.Sdk.Auth\ADAFSA.Sdk.Auth.csproj" />
     <ProjectReference Include="..\ADAFSA.Sdk.Auth.AspNetCore\ADAFSA.Sdk.Auth.AspNetCore.csproj" />
   </ItemGroup>
