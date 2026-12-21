@@ -1,7 +1,9 @@
 using ADAFSA.Sdk.Auth.Configuration;
+using ADAFSA.Sdk.Auth.Resilience;
 using ADAFSA.Sdk.Auth.Telemetry;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
@@ -36,6 +38,8 @@ public static class AuthCoreServiceCollectionExtensions
             AuthConfiguration.HasTestIssuerSection(configuration)));
         services.AddSingleton<IValidateOptions<AuthOptions>, AuthOptionsStartupValidation>();
         services.AddSingleton(AuthTelemetryFactory.Create);
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddSingleton(sp => new AuthResiliencePipelines(sp.GetRequiredService<IOptions<AuthOptions>>().Value, sp.GetRequiredService<TimeProvider>()));
         return services;
     }
 

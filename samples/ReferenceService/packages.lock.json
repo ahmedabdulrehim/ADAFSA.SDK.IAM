@@ -3,12 +3,31 @@
   "dependencies": {
     "net10.0": {
       "adafsa.sdk.auth": {
-        "type": "Project"
+        "type": "Project",
+        "dependencies": {
+          "Polly.Core": "[8.9.1, )",
+          "Polly.RateLimiting": "[8.9.1, )"
+        }
       },
       "adafsa.sdk.auth.aspnetcore": {
         "type": "Project",
         "dependencies": {
           "ADAFSA.Sdk.Auth": "[1.0.0, )"
+        }
+      },
+      "Polly.Core": {
+        "type": "CentralTransitive",
+        "requested": "[8.9.1, )",
+        "resolved": "8.9.1",
+        "contentHash": "L0vfggkkI2nDAW9lCFYSqX9g/+3TkVXhAq+sh6owBq656X9XW0kE2NG+dPYGNQGeK66HS1rKHRPWMm1bMv91kw=="
+      },
+      "Polly.RateLimiting": {
+        "type": "CentralTransitive",
+        "requested": "[8.9.1, )",
+        "resolved": "8.9.1",
+        "contentHash": "apHsnyvi0LZUGhg33i/63d3atMUPdNkWnXbnWDvSlifMl5HRZid93cLn5+brvJiiRb+tGJWJEwir/0YjEZFYyQ==",
+        "dependencies": {
+          "Polly.Core": "8.9.1"
         }
       }
     }

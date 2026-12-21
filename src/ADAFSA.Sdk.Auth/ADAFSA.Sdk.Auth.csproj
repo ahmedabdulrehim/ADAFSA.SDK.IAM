@@ -8,6 +8,9 @@
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Options" />
+    <!-- Polly is the resilience library under Microsoft.Extensions.Resilience; only its core and limiter (TASK-078). -->
+    <PackageReference Include="Polly.Core" />
+    <PackageReference Include="Polly.RateLimiting" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="ADAFSA.Sdk.Auth.AspNetCore" />
