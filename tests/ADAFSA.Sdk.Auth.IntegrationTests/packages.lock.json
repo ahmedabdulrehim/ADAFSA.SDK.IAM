@@ -116,7 +116,10 @@
         }
       },
       "referenceservice": {
-        "type": "Project"
+        "type": "Project",
+        "dependencies": {
+          "ADAFSA.Sdk.Auth.AspNetCore": "[1.0.0, )"
+        }
       }
     }
   }
