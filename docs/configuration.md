@@ -74,26 +74,27 @@ A profile names the claim behind each principal field. Unset fields use the buil
 ## Resilience (SPEC-AUTH-013)
 
 The SDK ships no invented values (OQ-25). Until the platform defaults are decided the policy is
-`Custom`, and each pipeline takes its values from configuration.
+`Custom`, and each pipeline takes its values from configuration. A value that is not set leaves
+its part of the pipeline out: no timeout, no retry, no circuit breaker or no limit.
 
 | Setting | Default | Stops start-up when | Example |
 |---|---|---|---|
-| `Auth:Resilience:Policy` | `Custom` | - | `Custom` |
+| `Auth:Resilience:Policy` | `Custom` | Not `Custom` | `Custom` |
 | `Auth:Resilience:Metadata:TimeoutSeconds` | None | Below 1 | `10` |
-| `Auth:Resilience:Metadata:Retries` | None | - | `2` |
-| `Auth:Resilience:Metadata:BreakerFailureRatio` | None | - | `0.5` |
-| `Auth:Resilience:Metadata:BreakSeconds` | None | Below 1 | `30` |
-| `Auth:Resilience:Metadata:MaxParallelCalls` | None | - | Not used |
+| `Auth:Resilience:Metadata:Retries` | None | Below 0 | `2` |
+| `Auth:Resilience:Metadata:BreakerFailureRatio` | None | Not above 0 and at most 1; set without `BreakSeconds` | `0.5` |
+| `Auth:Resilience:Metadata:BreakSeconds` | None | Below 1; set without `BreakerFailureRatio` | `30` |
+| `Auth:Resilience:Metadata:MaxParallelCalls` | None | Below 1 | Not used |
 | `Auth:Resilience:TokenEndpoint:TimeoutSeconds` | None | Below 1 | `10` |
-| `Auth:Resilience:TokenEndpoint:Retries` | None | - | `2` |
-| `Auth:Resilience:TokenEndpoint:BreakerFailureRatio` | None | - | `0.5` |
-| `Auth:Resilience:TokenEndpoint:BreakSeconds` | None | Below 1 | `30` |
-| `Auth:Resilience:TokenEndpoint:MaxParallelCalls` | None | - | Not used |
+| `Auth:Resilience:TokenEndpoint:Retries` | None | Below 0 | `2` |
+| `Auth:Resilience:TokenEndpoint:BreakerFailureRatio` | None | Not above 0 and at most 1; set without `BreakSeconds` | `0.5` |
+| `Auth:Resilience:TokenEndpoint:BreakSeconds` | None | Below 1; set without `BreakerFailureRatio` | `30` |
+| `Auth:Resilience:TokenEndpoint:MaxParallelCalls` | None | Below 1 | Not used |
 | `Auth:Resilience:Resolver:TimeoutSeconds` | None | Below 1 | `2` |
-| `Auth:Resilience:Resolver:Retries` | None | - | `1` |
-| `Auth:Resilience:Resolver:BreakerFailureRatio` | None | - | `0.5` |
-| `Auth:Resilience:Resolver:BreakSeconds` | None | Below 1 | `30` |
-| `Auth:Resilience:Resolver:MaxParallelCalls` | None | - | `16` |
+| `Auth:Resilience:Resolver:Retries` | None | Below 0 | `1` |
+| `Auth:Resilience:Resolver:BreakerFailureRatio` | None | Not above 0 and at most 1; set without `BreakSeconds` | `0.5` |
+| `Auth:Resilience:Resolver:BreakSeconds` | None | Below 1; set without `BreakerFailureRatio` | `30` |
+| `Auth:Resilience:Resolver:MaxParallelCalls` | None | Below 1 | `16` |
 
 ## Performance and logging (SPEC-AUTH-014)
 

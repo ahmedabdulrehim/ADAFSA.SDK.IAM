@@ -44,7 +44,14 @@ public sealed class AuthOptionsValidatorTests
         { "zero revocation lag", o => o.Revocation.MaxLagSeconds = 0, "Auth:Revocation:MaxLagSeconds" },
         { "zero latency target", o => o.Performance.P95Ms = 0, "Auth:Performance:P95Ms" },
         { "zero timeout", o => o.Resilience.Resolver.TimeoutSeconds = 0, "Auth:Resilience:Resolver:TimeoutSeconds" },
-        { "zero break", o => o.Resilience.Metadata.BreakSeconds = 0, "Auth:Resilience:Metadata:BreakSeconds" },
+        { "zero break", o => { o.Resilience.Metadata.BreakSeconds = 0; o.Resilience.Metadata.BreakerFailureRatio = 0.5; }, "Auth:Resilience:Metadata:BreakSeconds" },
+        { "unknown policy", o => o.Resilience.Policy = "PlatformDefault", "Auth:Resilience:Policy" },
+        { "negative retries", o => o.Resilience.TokenEndpoint.Retries = -1, "Auth:Resilience:TokenEndpoint:Retries" },
+        { "zero parallel calls", o => o.Resilience.Resolver.MaxParallelCalls = 0, "Auth:Resilience:Resolver:MaxParallelCalls" },
+        { "zero failure ratio", o => { o.Resilience.Resolver.BreakerFailureRatio = 0; o.Resilience.Resolver.BreakSeconds = 30; }, "Auth:Resilience:Resolver:BreakerFailureRatio" },
+        { "failure ratio above 1", o => { o.Resilience.Resolver.BreakerFailureRatio = 1.5; o.Resilience.Resolver.BreakSeconds = 30; }, "Auth:Resilience:Resolver:BreakerFailureRatio" },
+        { "ratio without break time", o => o.Resilience.Metadata.BreakerFailureRatio = 0.5, "Auth:Resilience:Metadata:BreakerFailureRatio" },
+        { "break time without ratio", o => o.Resilience.Metadata.BreakSeconds = 30, "Auth:Resilience:Metadata:BreakerFailureRatio" },
         { "unknown minimum level", o => o.Assurance.MinimumByPermission["orders.approve"] = "Gold", "Auth:Assurance:MinimumByPermission:orders.approve" },
         { "unknown rule level", o => o.ClaimsMapping["partner"] = Rule("Gold"), "Auth:ClaimsMapping:partner:AssuranceRules:0:Level" },
         { "unknown mode", o => o.Outbound["orders"] = new OutboundClientOptions { Mode = "Impersonate" }, "Auth:Outbound:orders:Mode" },
@@ -61,6 +68,8 @@ public sealed class AuthOptionsValidatorTests
         { "class in lower case", o => o.Issuers["workforce"].EnvironmentClass = "test" },
         { "known levels and modes", o => { o.Assurance.MinimumByPermission["a"] = "Verified"; o.Outbound["b"] = new OutboundClientOptions { Mode = "OnBehalfOf" }; } },
         { "no mode", o => o.Outbound["b"] = new OutboundClientOptions() },
+        { "policy in lower case", o => o.Resilience.Policy = "custom" },
+        { "full pipeline", o => { var r = o.Resilience.Resolver; r.TimeoutSeconds = 1; r.Retries = 0; r.BreakerFailureRatio = 1; r.BreakSeconds = 1; r.MaxParallelCalls = 1; } },
     };
 
     [Fact]

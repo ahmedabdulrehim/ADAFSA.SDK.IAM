@@ -22,6 +22,7 @@ internal sealed class AuthOptionsValidator(IEnumerable<IAuthOptionsRule>? rules 
         CheckIssuers(options, errors);
         CheckProfiles(options, errors);
         CheckTimes(options, errors);
+        CheckResilience(options.Resilience, errors);
         CheckDelegation(options, errors);
         CheckNames(options, errors);
         foreach (var rule in _rules)
@@ -111,22 +112,39 @@ internal sealed class AuthOptionsValidator(IEnumerable<IAuthOptionsRule>? rules 
         AtLeast(options.Revocation.MaxLagSeconds, 1, Prefix + "Revocation:MaxLagSeconds", errors);
         AtLeast(options.Performance.P95Ms, 1, Prefix + "Performance:P95Ms", errors);
 
+    }
+
+    /// <summary>
+    /// OQ-25 interim rule: only the <c>Custom</c> policy exists, and every value that is set must
+    /// make sense. A value that is not set leaves its strategy out; nothing is invented.
+    /// </summary>
+    private static void CheckResilience(ResilienceOptions resilience, List<string> errors)
+    {
+        if (!string.Equals(resilience.Policy?.Trim(), ResilienceOptions.CustomPolicy, StringComparison.OrdinalIgnoreCase))
+        {
+            errors.Add(Prefix + "Resilience:Policy: unknown policy; only Custom exists until the platform defaults are decided.");
+        }
+
         foreach (var (name, pipeline) in new[]
         {
-            ("Metadata", options.Resilience.Metadata),
-            ("TokenEndpoint", options.Resilience.TokenEndpoint),
-            ("Resolver", options.Resilience.Resolver),
+            ("Metadata", resilience.Metadata),
+            ("TokenEndpoint", resilience.TokenEndpoint),
+            ("Resolver", resilience.Resolver),
         })
         {
             var key = $"{Prefix}Resilience:{name}:";
-            if (pipeline.TimeoutSeconds is { } timeout)
+            AtLeast(pipeline.TimeoutSeconds ?? 1, 1, key + "TimeoutSeconds", errors);
+            AtLeast(pipeline.BreakSeconds ?? 1, 1, key + "BreakSeconds", errors);
+            AtLeast(pipeline.Retries ?? 0, 0, key + "Retries", errors);
+            AtLeast(pipeline.MaxParallelCalls ?? 1, 1, key + "MaxParallelCalls", errors);
+            if (pipeline.BreakerFailureRatio is { } ratio && !(ratio > 0 && ratio <= 1))
             {
-                AtLeast(timeout, 1, key + "TimeoutSeconds", errors);
+                errors.Add(key + "BreakerFailureRatio: must be above 0 and at most 1.");
             }
 
-            if (pipeline.BreakSeconds is { } breakSeconds)
+            if (pipeline.BreakerFailureRatio.HasValue != pipeline.BreakSeconds.HasValue)
             {
-                AtLeast(breakSeconds, 1, key + "BreakSeconds", errors);
+                errors.Add(key + "BreakerFailureRatio: set together with BreakSeconds, or neither.");
             }
         }
     }
