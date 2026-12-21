@@ -15,6 +15,7 @@ public sealed class BlockingAndTokenCodeGateTests
             var name = Path.GetRelativePath(src, file);
             var source = File.ReadAllText(file);
             violations.AddRange(SourceScanRules.NoOwnTokenParsing(name, source));
+            violations.AddRange(SourceScanRules.TelemetryOnlyThroughFacade(name, source));
             if (!name.StartsWith("ADAFSA.Sdk.Auth.TestKit", StringComparison.Ordinal))
             {
                 violations.AddRange(SourceScanRules.NoOwnCryptography(name, source));
@@ -49,6 +50,17 @@ public sealed class BlockingAndTokenCodeGateTests
     public void Own_token_parsing_fails(string code)
     {
         Assert.NotEmpty(SourceScanRules.NoOwnTokenParsing("Sample.cs", code));
+    }
+
+    [Theory]
+    [InlineData("private readonly ILogger<TokenValidator> _logger;")]
+    [InlineData("logger.LogInformation(\"token {Token}\", token); ILogger log = logger;")]
+    [InlineData("private static readonly Meter Meter = new(\"x\");")]
+    [InlineData("using var span = new ActivitySource(\"x\").StartActivity();")]
+    public void Direct_telemetry_outside_the_facade_fails(string code)
+    {
+        Assert.NotEmpty(SourceScanRules.TelemetryOnlyThroughFacade(Path.Combine("ADAFSA.Sdk.Auth", "Validation", "TokenValidator.cs"), code));
+        Assert.Empty(SourceScanRules.TelemetryOnlyThroughFacade(Path.Combine("ADAFSA.Sdk.Auth", "Telemetry", "AuthTelemetry.cs"), code));
     }
 
     [Fact]

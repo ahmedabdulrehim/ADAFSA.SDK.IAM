@@ -17,6 +17,15 @@ internal static partial class SourceScanRules
     public static IEnumerable<string> NoOwnTokenParsing(string file, string source) =>
         TokenParsing().Matches(source).Select(m => $"{file}: '{m.Value}' parses a token by hand; use the token handler.");
 
+    /// <summary>Only files under <c>Telemetry/</c> may use the logging, metrics and tracing types (US-035).</summary>
+    public static IEnumerable<string> TelemetryOnlyThroughFacade(string file, string source) =>
+        file.Replace('\\', '/').Contains("/Telemetry/", StringComparison.Ordinal)
+            ? []
+            : DirectTelemetry().Matches(source).Select(m => $"{file}: uses {m.Value}; write telemetry through AuthTelemetry.");
+
+    [GeneratedRegex(@"\b(ILogger|ILogger<\w+>|LoggerMessage|Meter|ActivitySource|Activity\.Current)\b")]
+    private static partial Regex DirectTelemetry();
+
     [GeneratedRegex(@"\b(RSA\w*|ECDsa\w*|ECDiffieHellman\w*|DSA\w*|HMAC\w*|Aes\w*|AsymmetricAlgorithm|SymmetricAlgorithm|ProtectedData|SignData|VerifyData|SignHash|VerifyHash)\b")]
     private static partial Regex Signing();
 

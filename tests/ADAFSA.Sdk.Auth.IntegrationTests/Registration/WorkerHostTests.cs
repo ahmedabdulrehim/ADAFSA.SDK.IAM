@@ -1,5 +1,6 @@
 using ADAFSA.Sdk.Auth;
 using ADAFSA.Sdk.Auth.Configuration;
+using ADAFSA.Sdk.Auth.Telemetry;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -42,6 +43,7 @@ public sealed class WorkerHostTests
         var options = host.Services.GetRequiredService<IOptions<AuthOptions>>().Value;
         Assert.Equal("Workforce", options.Issuers["workforce"].IdentityPool);
         Assert.Equal(["RS256"], options.AllowedAlgorithms);
+        Assert.Same(host.Services.GetRequiredService<AuthTelemetry>(), host.Services.GetRequiredService<AuthTelemetry>());
         await host.StopAsync();
     }
 

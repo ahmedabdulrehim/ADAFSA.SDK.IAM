@@ -1,4 +1,5 @@
 using ADAFSA.Sdk.Auth.Configuration;
+using ADAFSA.Sdk.Auth.Telemetry;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -34,6 +35,7 @@ public static class AuthCoreServiceCollectionExtensions
             provider.GetService<IHostEnvironment>()?.EnvironmentName,
             AuthConfiguration.HasTestIssuerSection(configuration)));
         services.AddSingleton<IValidateOptions<AuthOptions>, AuthOptionsStartupValidation>();
+        services.AddSingleton(AuthTelemetryFactory.Create);
         return services;
     }
 
