@@ -5,6 +5,8 @@
     <PackageTags>adafsa;udp;auth;iam</PackageTags>
   </PropertyGroup>
   <ItemGroup>
+    <!-- The shared cache is reached through IDistributedCache until the Caching SDK contract is known (OQ-02, DP-02). -->
+    <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
     <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Options" />

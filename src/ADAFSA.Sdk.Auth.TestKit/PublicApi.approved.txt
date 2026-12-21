@@ -36,6 +36,20 @@ namespace ADAFSA.Sdk.Auth.TestKit
         public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithSubject(string subjectId) { }
         public ADAFSA.Sdk.Auth.TestKit.TestPrincipalBuilder WithTenant(string tenantId) { }
     }
+    public sealed class TestSharedCache : Microsoft.Extensions.Caching.Distributed.IDistributedCache
+    {
+        public TestSharedCache(System.TimeProvider? timeProvider = null) { }
+        public System.Collections.Generic.IReadOnlyCollection<string> Keys { get; }
+        public bool Outage { get; set; }
+        public byte[]? Get(string key) { }
+        public System.Threading.Tasks.Task<byte[]?> GetAsync(string key, System.Threading.CancellationToken token = default) { }
+        public void Refresh(string key) { }
+        public System.Threading.Tasks.Task RefreshAsync(string key, System.Threading.CancellationToken token = default) { }
+        public void Remove(string key) { }
+        public System.Threading.Tasks.Task RemoveAsync(string key, System.Threading.CancellationToken token = default) { }
+        public void Set(string key, byte[] value, Microsoft.Extensions.Caching.Distributed.DistributedCacheEntryOptions options) { }
+        public System.Threading.Tasks.Task SetAsync(string key, byte[] value, Microsoft.Extensions.Caching.Distributed.DistributedCacheEntryOptions options, System.Threading.CancellationToken token = default) { }
+    }
     public sealed class TestTokenBuilder
     {
         public const string DefaultAudience = "api://udp-test-audience";
