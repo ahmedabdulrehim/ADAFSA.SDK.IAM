@@ -22,6 +22,12 @@ public sealed class IssuerOptions
 /// <summary>The test kit issuer: the fields of an issuer without a metadata address (SPEC-AUTH-015).</summary>
 public sealed class TestIssuerOptions
 {
+    /// <summary>
+    /// Reserved issuer name of the test kit (DP-22). It is refused under <c>Auth:Issuers</c>
+    /// in every environment.
+    /// </summary>
+    public const string ReservedName = "udp-test-issuer";
+
     /// <summary>Accepted audiences.</summary>
     public IList<string> Audiences { get; } = new List<string>();
 
