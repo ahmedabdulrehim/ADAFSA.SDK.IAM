@@ -11,6 +11,14 @@
     <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" Condition="Exists('$(MSBuildThisFileDirectory)README.md')" />
   </ItemGroup>
 
+  <!-- Public API documentation for packages; test names may use underscores. -->
+  <PropertyGroup Condition="'$(IsPackable)' == 'true'">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true'">
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
+  </PropertyGroup>
+
   <PropertyGroup Condition="'$(IsPackable)' == 'true' and '$(PackageSupportContact)' != ''">
     <Description>$(Description) Support: $(PackageSupportContact).</Description>
   </PropertyGroup>
