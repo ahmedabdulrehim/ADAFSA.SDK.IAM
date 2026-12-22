@@ -2,4 +2,7 @@
   <PropertyGroup>
     <RootNamespace>ReferenceService</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ADAFSA.Sdk.Auth.AspNetCore\ADAFSA.Sdk.Auth.AspNetCore.csproj" />
+  </ItemGroup>
 </Project>

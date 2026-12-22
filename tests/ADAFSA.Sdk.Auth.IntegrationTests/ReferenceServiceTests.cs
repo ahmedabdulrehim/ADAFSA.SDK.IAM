@@ -1,9 +1,7 @@
 using System.Net;
 using System.Net.Http.Json;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.TestHost;
-using ReferenceService;
+using ADAFSA.Sdk.Auth.IntegrationTests.Registration;
 using Xunit;
 
 namespace ADAFSA.Sdk.Auth.IntegrationTests;
@@ -15,7 +13,7 @@ public sealed class ReferenceServiceTests
     [InlineData("/controller/ping", "controller")]
     public async Task Endpoint_answers_for_minimal_api_and_controller(string path, string expectedSource)
     {
-        await using var app = ReferenceServiceApp.Build([], builder => builder.WebHost.UseTestServer());
+        await using var app = WebHostTests.ReferenceService("PROD", WorkerHostTests.ValidSettings());
         await app.StartAsync();
         using var client = app.GetTestClient();
 
