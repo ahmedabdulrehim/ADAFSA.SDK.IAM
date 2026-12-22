@@ -14,6 +14,7 @@ Each PR is a local branch stacked on the previous one, measured against its pare
 |---|---|---|---|---|---|---|
 | 1 | `build/TASK-005-solution-layout` | build: add solution, package projects and shared build files | TASK-005, TASK-006 | 273 | Pass, 0 warnings | Locked restore pass; pack shows `[x.y.z]` |
 | 2 | `feat/TASK-007-reference-service` | feat(samples): add reference service and integration tests | TASK-007, TASK-005 | 248 + progress | Pass, 0 warnings | 2/2 pass with the template's `dotnet test --logger trx --collect` |
+| 3 | `ci/TASK-008-pipeline-entrypoint` | ci: add pipeline entrypoint and package variables | TASK-008, TASK-009 (proposal) | see commit | n/a (YAML) | Validator-equivalent check PASS; mutated version base FAIL; patch applies to template copy |
 
 ## Tasks
 
@@ -23,6 +24,9 @@ Each PR is a local branch stacked on the previous one, measured against its pare
 | TASK-005 | Solution, projects and folders | SPEC-AUTH-001 §8 | In Progress | `ADAFSA.Sdk.Auth.slnx`, `global.json`, `nuget.config`, `src/*` | Locked restore, build | Unit, conformance and performance projects come with their first tests |
 | TASK-006 | Shared build files | SPEC-AUTH-001, DP-26 | Completed | `Directory.Build.props/.targets`, `Directory.Packages.props`, `BannedSymbols.txt` | Pack TestKit: dependencies `[0.1.7]`, commit from env | - |
 | TASK-007 | Reference service | SPEC-AUTH-001 AC-001-01 | Completed | `samples/ReferenceService/*`, `tests/ADAFSA.Sdk.Auth.IntegrationTests/*` | `ReferenceServiceTests` (minimal API + controller) | - |
+| TASK-008 | Pipeline entrypoint and variables | SPEC-AUTH-001 §8, §11 | Completed | `build/azure-pipelines.yml`, `build/variables/package.yml`, `docs/pipeline.md` | Script mirroring `Validate-Pipelines.ps1` lines 286-334 | Compliance checklist items 1-5 not in baseline |
+| TASK-009 | Validator change for the template | SPEC-AUTH-001 §24 | Blocked | `docs/template-change/TASK-009-Validate-Pipelines.patch` | `git apply --check` on a template copy | Template owners must review and merge |
+| TASK-010 | Validation-only run | SPEC-AUTH-001 | Blocked | - | - | Needs Azure DevOps pipeline, branch policy and TASK-009 |
 
 ## Rulings and open points
 
@@ -45,3 +49,6 @@ Each PR is a local branch stacked on the previous one, measured against its pare
 - Projects are added to the solution with their first tests, so each PR stays small.
 - The `.git` folder was deleted once during the session; the repository was re-initialised
   on request and PR 1 re-committed.
+- `owningTeam` is "Auth SDK team", the owner named in the specifications.
+- The repository folder is `ADAFSA.SDK.IAM`; the template validator and DP-01 expect
+  `ADAFSA.Sdk.Auth`. Name the Azure Repos repository `ADAFSA.Sdk.Auth`.

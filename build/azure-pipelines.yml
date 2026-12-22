@@ -1,0 +1,46 @@
+# Auth SDK entrypoint for the shared SDK pipeline (SPEC-AUTH-001, TASK-008).
+# Build, Scan and Publish come from the template; this file supplies the packages.
+# Pull request runs are started by the branch policy, so there is no pr: block.
+trigger:
+  batch: true
+  branches:
+    include:
+      - main
+
+parameters:
+  - name: publishPackages
+    displayName: Publish packages to the internal feed after approval
+    type: boolean
+    default: true
+  - name: publishFeed
+    displayName: Project-scoped NuGet v3 feed URL
+    type: string
+    default: https://pkgs.dev.azure.com/reach-digital/ADAFSA%20Project/_packaging/adafsa-sdk/nuget/v3/index.json
+
+resources:
+  repositories:
+    - repository: adafsaPipelines
+      type: git
+      name: ADAFSA Project/ADAFSA.Sdk.Templates
+      ref: refs/heads/main
+
+variables:
+  - template: variables/package.yml
+
+extends:
+  template: sdk-package.yml@adafsaPipelines
+  parameters:
+    sdkPackageId: ${{ variables.sdkPackageId }}
+    versionMajorMinor: ${{ variables.versionMajorMinor }}
+    owningTeam: ${{ variables.owningTeam }}
+    supportContact: ${{ variables.supportContact }}
+    solution: ADAFSA.Sdk.Auth.slnx
+    packages:
+      - id: ADAFSA.Sdk.Auth
+        project: src/ADAFSA.Sdk.Auth/ADAFSA.Sdk.Auth.csproj
+      - id: ADAFSA.Sdk.Auth.AspNetCore
+        project: src/ADAFSA.Sdk.Auth.AspNetCore/ADAFSA.Sdk.Auth.AspNetCore.csproj
+      - id: ADAFSA.Sdk.Auth.TestKit
+        project: src/ADAFSA.Sdk.Auth.TestKit/ADAFSA.Sdk.Auth.TestKit.csproj
+    publishPackages: ${{ parameters.publishPackages }}
+    publishFeed: ${{ parameters.publishFeed }}

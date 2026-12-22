@@ -1,0 +1,39 @@
+diff --git a/tests/Validate-Pipelines.ps1 b/tests/Validate-Pipelines.ps1
+index 095e1a4..01f6c14 100644
+--- a/tests/Validate-Pipelines.ps1
++++ b/tests/Validate-Pipelines.ps1
+@@ -285,7 +285,7 @@ try {
+ 
+ if ($SdkRoot) {
+     $required = @($template.parameters | Where-Object { -not $_.ContainsKey('default') } | ForEach-Object name)
+-    foreach ($sdk in @('APM','Caching','Crypto','Logging','Messaging','Storage')) {
++    foreach ($sdk in @('APM','Auth','Caching','Crypto','Logging','Messaging','Storage')) {
+         $repo = Join-Path $SdkRoot "ADAFSA.Sdk.$sdk"
+         [xml]$buildProps = Get-Content (Join-Path $repo 'Directory.Build.props') -Raw
+         [xml]$buildTargets = Get-Content (Join-Path $repo 'Directory.Build.targets') -Raw
+@@ -308,7 +308,7 @@ if ($SdkRoot) {
+         $variables = Get-Content (Join-Path $repo 'build\variables\package.yml') -Raw | ConvertFrom-Yaml
+         foreach ($variable in $variables.variables) { $vars[$variable.name] = $variable.value }
+         Assert-Contract ($entry.resources.repositories[0].name -eq 'ADAFSA Project/ADAFSA.Sdk.Templates') "$sdk has the wrong template repository."
+-        Assert-Contract ($entry.resources.repositories[0].ref -eq 'refs/heads/main') "$sdk must track template main during testing."
++        Assert-Contract ($entry.resources.repositories[0].ref -match '^refs/(heads/main|tags/v\d+\.\d+\.\d+)$') "$sdk must track template main or a protected release tag."
+         Assert-Contract ($entry.extends.template -eq 'sdk-package.yml@adafsaPipelines') "$sdk has the wrong template."
+         foreach ($parameter in $required) {
+             Assert-Contract ($entry.extends.parameters.ContainsKey($parameter)) "$sdk is missing $parameter."
+@@ -319,7 +319,7 @@ if ($SdkRoot) {
+         foreach ($match in [regex]::Matches((Get-Content (Join-Path $repo 'build\azure-pipelines.yml') -Raw), '\$\{\{ variables\.(\w+) \}\}')) {
+             Assert-Contract ($vars.ContainsKey($match.Groups[1].Value)) "$sdk references an undefined variable."
+         }
+-        Assert-Contract ($vars.versionMajorMinor -eq '0.1') "$sdk initial version base differs."
++        Assert-Contract ($vars.versionMajorMinor -match '^(0|[1-9]\d*)\.(0|[1-9]\d*)$') "$sdk version base must be a numeric Major.Minor value."
+         Assert-Contract ($vars.supportContact -eq 'platform@adafsa.gov') "$sdk missing support contact."
+         $solutionPath = Join-Path $repo $entry.extends.parameters.solution
+         Assert-Contract (Test-Path $solutionPath) "$sdk solution not found."
+@@ -330,6 +330,7 @@ if ($SdkRoot) {
+         }
+         $expectedCount = 1
+         if ($sdk -eq 'Messaging') { $expectedCount = 2 }
++        if ($sdk -eq 'Auth') { $expectedCount = 3 }
+         Assert-Contract ($entry.extends.parameters.packages.Count -eq $expectedCount) "$sdk has the wrong package count."
+         Assert-Contract (-not (Test-Path (Join-Path $repo 'build\templates\sdk-package.yml'))) "$sdk still has a drifting template copy."
+         Write-Host "PASS: $sdk entrypoint, variables, solution and package list."

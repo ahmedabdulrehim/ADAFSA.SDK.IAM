@@ -1,0 +1,11 @@
+# Package contract read by the shared template (TPL-04). Never set a version by hand:
+# the pipeline adds the patch number to versionMajorMinor.
+variables:
+  - name: sdkPackageId
+    value: ADAFSA.Sdk.Auth
+  - name: owningTeam
+    value: Auth SDK team
+  - name: supportContact
+    value: platform@adafsa.gov
+  - name: versionMajorMinor
+    value: '0.1'
