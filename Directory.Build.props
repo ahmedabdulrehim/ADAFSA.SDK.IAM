@@ -1,0 +1,48 @@
+<Project>
+  <!-- Shared compile settings (SPEC-AUTH-001, TASK-006). Banned APIs are applied in
+       Directory.Build.targets, after project properties such as IsPackable are known. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <Deterministic>true</Deterministic>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <!-- Locked restore and NuGet audit for direct and transitive packages.
+       NU1904 (critical) stops the build; NU1901 to NU1903 stay warnings (DP-26). -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1904</WarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903</WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <!-- Package metadata. The pipeline supplies PackageOwningTeam, PackageSupportContact,
+       RepositoryUrl, RepositoryCommit and BuildPipelineUrl as environment variables, so the
+       nuspec commit equals the build commit. -->
+  <PropertyGroup>
+    <Authors>$(PackageOwningTeam)</Authors>
+    <Authors Condition="'$(Authors)' == ''">ADAFSA</Authors>
+    <Company>ADAFSA</Company>
+    <Product>ADAFSA Auth SDK</Product>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageReadmeFile Condition="Exists('$(MSBuildThisFileDirectory)README.md')">README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="SupportContact" Value="$(PackageSupportContact)" Condition="'$(PackageSupportContact)' != ''" />
+    <AssemblyMetadata Include="BuildPipelineUrl" Value="$(BuildPipelineUrl)" Condition="'$(BuildPipelineUrl)' != ''" />
+  </ItemGroup>
+</Project>

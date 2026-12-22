@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ADAFSA.Sdk.Auth/ADAFSA.Sdk.Auth.csproj" />
+    <Project Path="src/ADAFSA.Sdk.Auth.AspNetCore/ADAFSA.Sdk.Auth.AspNetCore.csproj" />
+    <Project Path="src/ADAFSA.Sdk.Auth.TestKit/ADAFSA.Sdk.Auth.TestKit.csproj" />
+  </Folder>
+</Solution>

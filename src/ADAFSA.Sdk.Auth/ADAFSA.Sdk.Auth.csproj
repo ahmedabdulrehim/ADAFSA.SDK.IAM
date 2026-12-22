@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Token validation, principal, authorization and outbound identity for UDP services and workers.</Description>
+    <PackageTags>adafsa;udp;auth;iam</PackageTags>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <Description>Test issuer and helpers for testing services that use the ADAFSA Auth SDK. Not for production hosts.</Description>
+    <PackageTags>adafsa;udp;auth;iam;testing</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ADAFSA.Sdk.Auth\ADAFSA.Sdk.Auth.csproj" />
+    <ProjectReference Include="..\ADAFSA.Sdk.Auth.AspNetCore\ADAFSA.Sdk.Auth.AspNetCore.csproj" />
+  </ItemGroup>
+</Project>

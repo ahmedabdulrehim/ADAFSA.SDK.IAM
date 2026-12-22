@@ -1,0 +1,29 @@
+<Project>
+  <!-- Coverage collector for test projects only (TPL-14). -->
+  <ItemGroup Condition="'$(IsTestProject)' == 'true'">
+    <PackageReference Include="coverlet.collector" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Banned APIs for packable libraries only (TPL-15, DP-26). -->
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" />
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" Condition="Exists('$(MSBuildThisFileDirectory)README.md')" />
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(IsPackable)' == 'true' and '$(PackageSupportContact)' != ''">
+    <Description>$(Description) Support: $(PackageSupportContact).</Description>
+  </PropertyGroup>
+
+  <!-- Family packages depend on each other with the exact version [x.y.z] (TPL-17).
+       NuGet writes a project reference as a minimum version; rewrite it before the nuspec. -->
+  <Target Name="PinAuthFamilyVersions" AfterTargets="_GetProjectReferenceVersions" Condition="'$(IsPackable)' == 'true'">
+    <ItemGroup>
+      <_AuthFamilyReference Include="@(_ProjectReferencesWithVersions)" Condition="!$([System.String]::Copy('%(ProjectVersion)').StartsWith('['))">
+        <ProjectVersion>[%(_ProjectReferencesWithVersions.ProjectVersion)]</ProjectVersion>
+      </_AuthFamilyReference>
+      <_ProjectReferencesWithVersions Remove="@(_AuthFamilyReference)" />
+      <_ProjectReferencesWithVersions Include="@(_AuthFamilyReference)" />
+    </ItemGroup>
+  </Target>
+</Project>
