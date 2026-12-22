@@ -31,6 +31,21 @@ public sealed class AuthOptionsBindingTests
         Assert.Equal(5, options.ClockSkewMinutes);
         Assert.Equal(["RS256"], options.AllowedAlgorithms);
         Assert.Equal(24, options.Keys.MaxCacheHours);
+        Assert.Empty(options.Assurance.MinimumByPermission);
+        Assert.Empty(options.Outbound);
+        Assert.Empty(options.ClaimsMapping);
+        Assert.True(options.Delegation.Enabled);
+        Assert.Equal("X-UDP-Acting-For", options.Delegation.HeaderName);
+        Assert.Null(options.Delegation.ResolverAddress);
+        Assert.Equal(60, options.Delegation.CacheSeconds);
+        Assert.Empty(options.AssertedUser.TrustedClients);
+        Assert.True(options.Revocation.Enabled);
+        Assert.Equal(300, options.Revocation.MaxLagSeconds);
+        Assert.Equal("Custom", options.Resilience.Policy);
+        Assert.Null(options.Resilience.Metadata.TimeoutSeconds);
+        Assert.Equal(2, options.Performance.P95Ms);
+        Assert.Null(options.Logging.SuccessEvents);
+        Assert.Null(options.TestIssuer);
     }
 
     [Fact]
@@ -60,6 +75,14 @@ public sealed class AuthOptionsBindingTests
             ["Auth:ClockSkewMinutes"] = "0",
             ["Auth:Keys:MaxCacheHours"] = "12",
             ["Auth:AllowedAlgorithms:0"] = "PS256",
+            ["Auth:Delegation:CacheSeconds"] = "0",
+            ["Auth:Outbound:orders:Mode"] = "Workload",
+            ["Auth:Outbound:orders:External"] = "true",
+            ["Auth:Resilience:Resolver:MaxParallelCalls"] = "8",
+            ["Auth:ClaimsMapping:partner:AssuranceRules:0:Claim"] = "acr",
+            ["Auth:ClaimsMapping:partner:AssuranceRules:0:Value"] = "high",
+            ["Auth:ClaimsMapping:partner:AssuranceRules:0:Level"] = "High",
+            ["Auth:TestIssuer:IdentityPool"] = "Workforce",
         };
 
         var options = Read(values);
@@ -67,5 +90,11 @@ public sealed class AuthOptionsBindingTests
         Assert.Equal(0, options.ClockSkewMinutes);
         Assert.Equal(12, options.Keys.MaxCacheHours);
         Assert.Equal(["PS256"], options.AllowedAlgorithms);
+        Assert.Equal(0, options.Delegation.CacheSeconds);
+        Assert.Equal("Workload", options.Outbound["ORDERS"].Mode);
+        Assert.True(options.Outbound["orders"].External);
+        Assert.Equal(8, options.Resilience.Resolver.MaxParallelCalls);
+        Assert.Equal("High", Assert.Single(options.ClaimsMapping["partner"].AssuranceRules).Level);
+        Assert.Equal("Workforce", options.TestIssuer?.IdentityPool);
     }
 }
